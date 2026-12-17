@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { exportToExcel } from '@/lib/export/excel-export'
 import { exportToPDF } from '@/lib/export/pdf-export'
 
+export const runtime = 'nodejs'
+export const dynamic = 'force-dynamic'
+export const maxDuration = 30
+
 /**
  * Export reports to Excel or PDF
  * Precision: 2 decimals in PDF and Excel

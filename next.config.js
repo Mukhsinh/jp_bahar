@@ -17,16 +17,16 @@ const nextConfig = {
     pagesBufferLength: 25,
   },
 
-  // External packages for server (skip bundling heavy libraries in server chunks)
+  // External packages for server (skip bundling heavy libraries in server chunks;
+  // Next.js output file tracing will include them ONLY in API routes that import them,
+  // which is required for Vercel Serverless Functions to find xlsx/jspdf at runtime)
   serverExternalPackages: ['xlsx', 'jspdf', 'jspdf-autotable', 'canvg'],
 
-  // Skip tracing heavy packages and non-app directories during `Collecting build traces`
+  // Skip tracing build-only tools and non-app directories during `Collecting build traces`
+  // NOTE: Do NOT exclude xlsx/jspdf/jspdf-autotable/canvg here, otherwise Vercel
+  // Serverless Functions (/api/reports/export, etc.) fail with 500 "Cannot find module".
   outputFileTracingExcludes: {
     '*': [
-      './node_modules/xlsx/**/*',
-      './node_modules/jspdf/**/*',
-      './node_modules/jspdf-autotable/**/*',
-      './node_modules/canvg/**/*',
       './node_modules/@swc/core*/**/*',
       './node_modules/esbuild/**/*',
       './node_modules/typescript/**/*',
@@ -35,6 +35,7 @@ const nextConfig = {
       './tmp/**/*',
       './tests/**/*',
       './test-output/**/*',
+      './next-build.zip',
     ],
   },
 
